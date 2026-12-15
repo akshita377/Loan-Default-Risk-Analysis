@@ -41,7 +41,7 @@ class _DummyRequest:
 class TestBackendUploadAndCloudSample(unittest.TestCase):
     def test_sample_csv_loads_and_custom_csv_cleans_into_sqlite(self) -> None:
         sample_path = PROJECT_ROOT / "Dataset" / "sample_loans.csv"
-        self.assertTrue(sample_path.exists(), "Dataset/sample_loans.csv should exist for Railway boot")
+        self.assertTrue(sample_path.exists(), "Dataset/sample_loans.csv should exist for cloud boot")
         sample_df = pd.read_csv(sample_path, low_memory=False)
         self.assertEqual(len(sample_df), 5000)
 

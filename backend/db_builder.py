@@ -4,7 +4,7 @@ Supports:
   1. Loading pre-generated Star Schema CSVs from `Dataset/star_schema/*.csv`
      (local 2,260,668-row full LendingClub dataset).
   2. Loading any cleaned DataFrame (uploaded CSV or `Dataset/sample_loans.csv`
-     on cloud/Railway deployments) via `load_cleaned_df_into_sqlite()`.
+     on cloud deployments) via `load_cleaned_df_into_sqlite()`.
 """
 
 from __future__ import annotations

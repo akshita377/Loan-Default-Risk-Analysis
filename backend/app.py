@@ -1,8 +1,7 @@
 """Live REST API backend + static web server for Loan Default Risk Analysis.
 
-Runs on localhost (`http://127.0.0.1:8000`) and cloud hosts such as Railway
-(`0.0.0.0:$PORT`). Automatically initializes SQLite from full Star Schema CSVs
-when present locally or from `Dataset/sample_loans.csv` on cloud deployments,
+Runs on localhost (`http://127.0.0.1:8000`). Automatically initializes SQLite from
+full Star Schema CSVs when present locally or from `Dataset/sample_loans.csv`,
 and supports live CSV uploads (`POST /api/upload`) with instant recalculation.
 """
 
