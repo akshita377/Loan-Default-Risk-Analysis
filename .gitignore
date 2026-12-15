@@ -36,3 +36,10 @@ Thumbs.db
 *.tmp
 Oracle_SQL/sqlldr/logs/
 
+.venv/
+__pycache__/
+*.pyc
+.env
+
+Dataset/raw_data.csv
+Dataset/cleaned_data.csv
