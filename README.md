@@ -171,6 +171,6 @@ Follow [PowerBI/Dashboard_Guide.md](PowerBI/Dashboard_Guide.md) and [PowerBI/DAX
 
 ## Author / Contributor
 
-- **Author:** `[Purvansh Singh / Your Name]`
+- **Author:** `[Akshita Agarwal/ Your Name]`
 - **Role:** Data Analyst / BI Developer
-- **GitHub:** `[https://github.com/<your-username>/Loan-Default-Risk-Analysis]`
+- **GitHub:** `[https://github.com/akshita377/Loan-Default-Risk-Analysis]`
