@@ -46,7 +46,7 @@ st.markdown(
         padding: 12px 16px;
     }
     div[data-testid="stMetricLabel"] p { color: #CBD5E1; font-size: 0.85rem; }
-    div[data-testid="stMetricValue"] { color: #F4C95D; font-weight: 700; }
+    div[data-testid="stMetricValue"] { color: #F4C95D; font-weight: 700; font-size: 1.5rem; }
     </style>
     """,
     unsafe_allow_html=True,

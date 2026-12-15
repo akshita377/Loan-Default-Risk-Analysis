@@ -1,6 +1,16 @@
-# Loan Default Risk Analysis Using Python, Oracle SQL and Power BI
+# Loan Default Risk Analysis Platform (`LoanRisk Analytics`)
 
-An end-to-end credit risk analytics project analyzing historical LendingClub loan data (2007–2018 Q4) to evaluate default patterns across loan grades, borrower income, debt-to-income (DTI) ratios, loan purposes, terms, and origination cohorts.
+[![Live Website](https://img.shields.io/badge/LIVE_WEBSITE-OPEN_DASHBOARD-00C853?style=for-the-badge)](https://loan-default-risk-analysis-gxappdauryndmo5aeh6zghr.streamlit.app/)
+[![Streamlit App](https://img.shields.io/badge/STREAMLIT-CLOUD_DEPLOYED-FF4B4B?style=for-the-badge)](https://loan-default-risk-analysis-gxappdauryndmo5aeh6zghr.streamlit.app/)
+[![Oracle SQL](https://img.shields.io/badge/DATABASE-ORACLE_21c_XE_%2B_SQLITE-142B4A?style=for-the-badge)](Oracle_SQL/)
+[![Unit Tests](https://img.shields.io/badge/TESTS-8%2F8_PASSING-477DA8?style=for-the-badge)](Python/tests/)
+
+**Live Hosted Dashboard:** https://loan-default-risk-analysis-gxappdauryndmo5aeh6zghr.streamlit.app/  
+**Domain:** Banking & Credit Risk Analytics  
+**GitHub Repository:** https://github.com/akshita377/Loan-Default-Risk-Analysis  
+**Stack:** Python, Streamlit, Plotly, Pandas, NumPy, Oracle 21c XE SQL & PL/SQL, SQLite, Power BI (DAX), Starlette, Unittest
+
+An end-to-end credit risk analytics project and interactive web platform analyzing historical LendingClub loan data (2007–2018 Q4) to evaluate default patterns across loan grades, borrower income, debt-to-income (DTI) ratios, loan purposes, terms, and origination cohorts.
 
 > **Analytical Disclaimer:** This is a **historical descriptive and diagnostic risk-analysis project**, not an approved credit-scoring system or automated underwriting engine. Observational relationships do not prove causation, and post-origination servicing/recovery fields are strictly excluded from pre-loan risk profiling.
 
@@ -18,6 +28,7 @@ Financial institutions need consistent, auditable portfolio risk analytics witho
 
 ## Technology Stack
 
+- **Web & Interactive App:** Streamlit Community Cloud (`streamlit_app.py`), Plotly, Starlette REST API (`backend/app.py`), SQLite (`sqlite3`)
 - **Python:** Python 3.x, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook, `python-oracledb`, SQLAlchemy, `unittest`/`pytest`
 - **Database:** Oracle Database (12c/19c/21c/23ai), Oracle SQL, PL/SQL, Oracle SQL Developer, SQL*Loader
 - **Visualization:** Microsoft Power BI Desktop, Power Query (M), DAX, Interactive Slicers, Grade-to-Subgrade Drill-Down
@@ -111,6 +122,13 @@ Loan-Default-Risk-Analysis/
 ├── Demo/
 │   ├── Demo_Script.md
 │   └── demo_video_link.txt
+├── backend/
+│   ├── app.py                        # Local Starlette REST API + SQLite server
+│   └── db_builder.py                 # SQLite warehouse builder & CSV normalizer
+├── streamlit_app.py                  # Deployed Streamlit Community Cloud web app
+├── index.html                        # Local interactive dashboard frontend
+├── requirements.txt                  # Cloud & web app Python dependencies
+├── start_localhost.bat               # One-click local backend launcher (port 8000)
 ├── run_setup.bat
 ├── run_setup.ps1
 ├── README.md
@@ -120,6 +138,15 @@ Loan-Default-Risk-Analysis/
 ---
 
 ## Execution Instructions
+
+### 0. Live Web Dashboard (Streamlit Cloud & Local)
+- **Live Cloud URL:** Open https://loan-default-risk-analysis-gxappdauryndmo5aeh6zghr.streamlit.app/ directly in any browser (auto-loads `Dataset/sample_loans.csv` and supports live CSV uploads + SQLite queries).
+- **Run Streamlit Locally:**
+  ```bash
+  pip install -r requirements.txt
+  streamlit run streamlit_app.py
+  ```
+- **Run Local REST Backend (`http://localhost:8000`):** Double-click `start_localhost.bat` or run `python backend/app.py`.
 
 ### 1. Python Setup & Pipeline Execution
 1. Download `accepted_2007_to_2018Q4.csv` from Kaggle and place it at `Dataset/raw_data.csv` (see [Dataset/DOWNLOAD_INSTRUCTIONS.md](Dataset/DOWNLOAD_INSTRUCTIONS.md)).
@@ -173,4 +200,5 @@ Follow [PowerBI/Dashboard_Guide.md](PowerBI/Dashboard_Guide.md) and [PowerBI/DAX
 
 - **Author:** `[Akshita Agarwal/ Your Name]`
 - **Role:** Data Analyst / BI Developer
-- **GitHub:** `[https://github.com/akshita377/Loan-Default-Risk-Analysis]`
+- **GitHub:** https://github.com/akshita377/Loan-Default-Risk-Analysis
+- **Live Website:** https://loan-default-risk-analysis-gxappdauryndmo5aeh6zghr.streamlit.app/
