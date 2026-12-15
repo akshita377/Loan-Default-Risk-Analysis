@@ -1,0 +1,10 @@
+.git
+data/
+Dataset/raw_data.csv
+Dataset/cleaned_data.csv
+Dataset/star_schema/*.csv
+Oracle_SQL/sqlldr/logs/
+__pycache__/
+*.pyc
+.venv/
+venv/

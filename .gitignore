@@ -31,10 +31,11 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Temporary build & SQL*Loader log files
+# Temporary build, local SQLite DB & SQL*Loader log files
 *.log
 *.tmp
 Oracle_SQL/sqlldr/logs/
+data/
 
 .venv/
 __pycache__/
