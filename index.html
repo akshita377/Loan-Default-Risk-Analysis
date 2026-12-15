@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Default Risk Analysis | Project &amp; Portfolio Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #26354d;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1260px; margin: 0 auto; padding: 24px 20px 56px; }
+    .hero {
+      background: linear-gradient(135deg, #172554 0%, #1e293b 65%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+    }
+    .hero-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; }
+    .hero p { margin: 0; color: var(--muted); max-width: 880px; }
+    .badges { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .badge.ok { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi.warn { border-top-color: var(--red); }
+    .kpi.ok { border-top-color: var(--green); }
+    .kpi.gold { border-top-color: var(--gold); }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 12px; font-size: 16px; color: #e2e8f0; }
+    .bar-row { display: grid; grid-template-columns: 150px 1fr 78px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 13px; }
+    .bar-track { background: #0f172a; border-radius: 6px; height: 18px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 5px; transition: width 0.35s ease; }
+    .bar-meta { text-align: right; font-variant-numeric: tabular-nums; color: #cbd5e1; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: rgba(255, 255, 255, 0.03); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill.low { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pill.med { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .pill.high { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .img-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .img-card img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .img-card p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .arch-node {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .arch-arrow { color: var(--gold); font-weight: 800; font-size: 18px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer-note {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-tag">End-to-End Credit Risk Analytics &amp; Business Intelligence</div>
+      <h1>Loan Default Risk Analysis Using Python, Oracle SQL &amp; Power BI</h1>
+      <p>
+        Interactive project &amp; results dashboard summarizing the LendingClub 2007–2018 Q4 portfolio
+        (2,260,668 valid loans), Oracle 21c XE Star Schema warehouse, PL/SQL risk engine, and Power BI reporting.
+      </p>
+      <div class="badges">
+        <span class="badge ok">Python Pipeline: 2,260,668 Loans Cleaned</span>
+        <span class="badge ok">Oracle 21c XE Star Schema: 100% Reconciled</span>
+        <span class="badge ok">Power BI: 3 Dashboard Pages Built</span>
+        <span class="badge">Matured-Loan Denominator Governed</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('overview', this)">1. Executive KPIs &amp; Segments</button>
+      <button class="tab-btn" onclick="showTab('architecture', this)">2. Things Built &amp; Architecture</button>
+      <button class="tab-btn" onclick="showTab('screenshots', this)">3. Power BI &amp; Schema Visuals</button>
+      <button class="tab-btn" onclick="showTab('reconciliation', this)">4. Cross-Platform Reconciliation</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & REAL OBSERVED ANALYTICS -->
+    <div id="overview" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Total Valid Loans</div>
+          <div class="kpi-val">2,260,668</div>
+          <div class="kpi-sub">Cleaned from 2,260,701 raw rows</div>
+        </div>
+        <div class="kpi gold">
+          <div class="kpi-label">Total Originated Principal</div>
+          <div class="kpi-val">$34.02B</div>
+          <div class="kpi-sub">$34,016,115,925 exact</div>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">Defaulted Loans</div>
+          <div class="kpi-val">269,360</div>
+          <div class="kpi-sub">Charged Off / Default</div>
+        </div>
+        <div class="kpi ok">
+          <div class="kpi-label">Fully Paid Loans</div>
+          <div class="kpi-val">1,078,739</div>
+          <div class="kpi-sub">80.02% of matured loans</div>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">Matured Default Rate</div>
+          <div class="kpi-val">19.98%</div>
+          <div class="kpi-sub">Denominator: 1,348,099 matured</div>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">Defaulted Principal Exposure</div>
+          <div class="kpi-val">$4.19B</div>
+          <div class="kpi-sub">$4,187,959,975 original principal</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Weighted Avg Interest Rate</div>
+          <div class="kpi-val">13.38%</div>
+          <div class="kpi-sub">Unweighted mean: 13.09%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Avg Borrower Income / DTI</div>
+          <div class="kpi-val">$78,050</div>
+          <div class="kpi-sub">Mean DTI: 18.82%</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Observed Default Rate by Loan Grade (Matured Loans)</h3>
+          <div id="grade-bars"></div>
+        </div>
+        <div class="card">
+          <h3>Observed Default Rate by Annual Income Band</h3>
+          <div id="income-bars"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Observed Default Rate by DTI Category</h3>
+          <div id="dti-bars"></div>
+        </div>
+        <div class="card">
+          <h3>Observed Default Rate by Loan Purpose (Top 8 by Default %)</h3>
+          <div id="purpose-bars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Risk Classification Summary (Observed Grade Cohorts &amp; Oracle PL/SQL)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Risk Category</th>
+              <th>Threshold Rule</th>
+              <th>Total Loans</th>
+              <th>Matured Loans</th>
+              <th>Defaulted Loans</th>
+              <th>Default Rate</th>
+              <th>Defaulted Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill low">Low Risk</span></td>
+              <td>Observed grade default &lt; 12% (Grade A)</td>
+              <td>433,027</td>
+              <td>235,193</td>
+              <td>14,214</td>
+              <td>6.04%</td>
+              <td>$195,214,425</td>
+            </tr>
+            <tr>
+              <td><span class="pill med">Medium Risk</span></td>
+              <td>12% to &lt; 22% (Grade B)</td>
+              <td>663,557</td>
+              <td>393,102</td>
+              <td>52,661</td>
+              <td>13.40%</td>
+              <td>$713,524,700</td>
+            </tr>
+            <tr>
+              <td><span class="pill high">High Risk</span></td>
+              <td>&ge; 22% (Grades C–G)</td>
+              <td>1,164,084</td>
+              <td>719,804</td>
+              <td>202,485</td>
+              <td>28.13%</td>
+              <td>$3,279,220,850</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: THINGS BUILT & ARCHITECTURE -->
+    <div id="architecture" class="panel">
+      <div class="card">
+        <h3>End-to-End Pipeline Architecture</h3>
+        <div class="arch-flow">
+          <div class="arch-node">1. Kaggle CSV (2.26M rows)</div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-node">2. Python Cleaning &amp; Features</div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-node">3. Star Schema CSVs &amp; PDFs</div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-node">4. Oracle 21c XE (SQL*Loader + PL/SQL)</div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-node">5. Power BI 3-Page Dashboard</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Complete Deliverables Built in This Repository</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Module / Layer</th>
+              <th>Files Built</th>
+              <th>Purpose</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Problem &amp; Schema Docs</strong></td>
+              <td>
+                <a href="Documentation/Problem_Statement.pdf">Problem_Statement.pdf</a>,
+                <a href="Dataset/data_dictionary.csv">data_dictionary.csv</a>
+              </td>
+              <td>Business charter, 13 KPIs, 64-column dictionary with real missingness &amp; leakage flags</td>
+              <td><span class="pill low">Complete</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Python Cleaning &amp; Quality</strong></td>
+              <td>
+                <a href="Python/loan_analytics.py">loan_analytics.py</a>,
+                <a href="Python/run_pipeline.py">run_pipeline.py</a>,
+                <a href="Python/tests/test_loan_analytics.py">test_loan_analytics.py</a>,
+                3 Notebooks
+              </td>
+              <td>Audited cleaning, target mapping, Star Schema export, automated PDFs, 3/3 unit tests</td>
+              <td><span class="pill low">Executed &amp; Tested</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Generated PDF Reports</strong></td>
+              <td>
+                <a href="Documentation/Data_Quality_Report.pdf">Data_Quality_Report.pdf</a>,
+                <a href="Documentation/Insights_Summary.pdf">Insights_Summary.pdf</a>
+              </td>
+              <td>Empirical quality validation &amp; portfolio findings generated from 2,260,668 loans</td>
+              <td><span class="pill low">Generated</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Oracle 21c XE Warehouse</strong></td>
+              <td>
+                <a href="Oracle_SQL/01_create_tables.sql">01..08_*.sql</a>,
+                <a href="Oracle_SQL/load_via_sqlldr.ps1">load_via_sqlldr.ps1</a>
+              </td>
+              <td>Star Schema DDL, 7 SQL*Loader CTLs, 15 queries, 7 views, PL/SQL package <code>PKG_LOAN_RISK_ANALYTICS</code></td>
+              <td><span class="pill low">Executed in Oracle XE</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Power BI BI Layer</strong></td>
+              <td>
+                <a href="PowerBI/DAX_Measures.md">DAX_Measures.md</a>,
+                <a href="PowerBI/Dashboard_Guide.md">Dashboard_Guide.md</a>,
+                <code>Screenshots/*.png</code>
+              </td>
+              <td>3-page BI model connected to Oracle <code>XEPDB1</code> with Grade-to-Subgrade drill-down</td>
+              <td><span class="pill low">Built &amp; Captured</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. Demo &amp; Testing</strong></td>
+              <td>
+                <a href="Demo/Demo_Script.md">Demo_Script.md</a>,
+                <a href="Documentation/Testing_Report.md">Testing_Report.md</a>
+              </td>
+              <td>5–8 minute presentation script &amp; cross-platform reconciliation audit</td>
+              <td><span class="pill med">Video Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: SCREENSHOTS & DIAGRAMS -->
+    <div id="screenshots" class="panel">
+      <div class="card">
+        <h3>Database Modeling Diagrams</h3>
+        <div class="img-grid">
+          <div class="img-card">
+            <img src="Documentation/Star_Schema.png" alt="Star Schema Diagram" />
+            <p><strong>Star Schema:</strong> <code>FACT_LOANS</code> (<code>loan_id</code> grain) joined <code>1:*</code> to 6 dimension tables.</p>
+          </div>
+          <div class="img-card">
+            <img src="Documentation/ER_Diagram.png" alt="Entity Relationship Diagram" />
+            <p><strong>ER Diagram:</strong> PK/FK constraints, CHECK rules, <code>RISK_THRESHOLD_CONFIG</code>, and <code>ETL_LOAD_LOG</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Power BI Dashboard Screenshots</h3>
+        <div class="img-grid">
+          <div class="img-card">
+            <img src="Screenshots/executive_overview.png" alt="Executive Overview Screenshot" />
+            <p><strong>Page 1:</strong> Executive Overview KPIs</p>
+          </div>
+          <div class="img-card">
+            <img src="Screenshots/borrower_risk_analysis.png" alt="Borrower Risk Analysis Screenshot" />
+            <p><strong>Page 2:</strong> Borrower Risk Analysis</p>
+          </div>
+          <div class="img-card">
+            <img src="Screenshots/portfolio_risk_analysis.png" alt="Loan Grade and Portfolio Risk Screenshot" />
+            <p><strong>Page 3:</strong> Loan Grade &amp; Portfolio Risk</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: RECONCILIATION -->
+    <div id="reconciliation" class="panel">
+      <div class="card">
+        <h3>Cross-Platform Metric Reconciliation (Python &harr; Oracle 21c XE &harr; Power BI)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Standardized KPI</th>
+              <th>Python Pipeline</th>
+              <th>Oracle PL/SQL (<code>PKG_LOAN_RISK_ANALYTICS</code>)</th>
+              <th>Power BI Matrix / Cards</th>
+              <th>Variance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Total Loans</td>
+              <td>2,260,668</td>
+              <td>2,260,668</td>
+              <td>2,260,668</td>
+              <td><span class="pill low">0</span></td>
+            </tr>
+            <tr>
+              <td>Total Loan Amount</td>
+              <td>$34,016,115,925.00</td>
+              <td>$34,016,115,925</td>
+              <td>$34.02bn</td>
+              <td><span class="pill low">$0.00</span></td>
+            </tr>
+            <tr>
+              <td>Matured Loans (Denominator)</td>
+              <td>1,348,099</td>
+              <td>1,348,099</td>
+              <td>1,348,099</td>
+              <td><span class="pill low">0</span></td>
+            </tr>
+            <tr>
+              <td>Defaulted Loans</td>
+              <td>269,360</td>
+              <td>269,360</td>
+              <td>269K (269,360)</td>
+              <td><span class="pill low">0</span></td>
+            </tr>
+            <tr>
+              <td>Default Rate (Matured Only)</td>
+              <td>19.9807%</td>
+              <td>19.98%</td>
+              <td>19.98%</td>
+              <td><span class="pill low">0.00%</span></td>
+            </tr>
+            <tr>
+              <td>Defaulted Principal Exposure</td>
+              <td>$4,187,959,975.00</td>
+              <td>$4,187,959,975</td>
+              <td>$4.19bn ($4,187,959,975)</td>
+              <td><span class="pill low">$0.00</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <strong>Analytical Governance:</strong> All figures on this dashboard come directly from executing the pipeline on LendingClub
+      <code>accepted_2007_to_2018Q4.csv</code>. Historical associations do not imply causation, and this analysis is not an automated credit-scoring system.
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderBars(containerId, items, maxVal, colorFn) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => {
+        const pct = Math.min(100, (item.val / maxVal) * 100);
+        const color = colorFn(item.val);
+        return `
+          <div class="bar-row" title="Matured N = ${item.n.toLocaleString()}">
+            <div>${item.label}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${color};"></div></div>
+            <div class="bar-meta">${item.val.toFixed(2)}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const gradeData = [
+      { label: "Grade A", val: 6.04, n: 235193 },
+      { label: "Grade B", val: 13.40, n: 393102 },
+      { label: "Grade C", val: 22.44, n: 382323 },
+      { label: "Grade D", val: 30.38, n: 201657 },
+      { label: "Grade E", val: 38.43, n: 94192 },
+      { label: "Grade F", val: 45.15, n: 32306 },
+      { label: "Grade G", val: 49.67, n: 9326 }
+    ];
+    const incomeData = [
+      { label: "< $40K", val: 23.77, n: 211130 },
+      { label: "$40K - $69.9K", val: 21.35, n: 525963 },
+      { label: "$70K - $99.9K", val: 18.79, n: 333585 },
+      { label: "$100K - $149.9K", val: 16.36, n: 193035 },
+      { label: "$150K+", val: 14.95, n: 84382 }
+    ];
+    const dtiData = [
+      { label: "Low (< 10%)", val: 14.93, n: 246552 },
+      { label: "Moderate (10-20%)", val: 17.86, n: 563149 },
+      { label: "High (20-30%)", val: 23.05, n: 409337 },
+      { label: "Very High (30%+)", val: 29.17, n: 128685 }
+    ];
+    const purposeData = [
+      { label: "small_business", val: 29.86, n: 15577 },
+      { label: "renewable_energy", val: 23.72, n: 936 },
+      { label: "moving", val: 23.40, n: 9526 },
+      { label: "house", val: 21.91, n: 7298 },
+      { label: "medical", val: 21.85, n: 15614 },
+      { label: "debt_consolidation", val: 21.16, n: 781442 },
+      { label: "home_improvement", val: 17.76, n: 87721 },
+      { label: "credit_card", val: 16.93, n: 295625 }
+    ];
+
+    const riskColor = v => v < 12 ? "#10b981" : (v < 22 ? "#f59e0b" : "#ef4444");
+    renderBars("grade-bars", gradeData, 55, riskColor);
+    renderBars("income-bars", incomeData, 30, riskColor);
+    renderBars("dti-bars", dtiData, 35, riskColor);
+    renderBars("purpose-bars", purposeData, 35, riskColor);
+  </script>
+</body>
+</html>

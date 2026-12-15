@@ -1,0 +1,540 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 6783 >>
+stream
+0.118 0.227 0.541 rg
+45.00 718.00 505.00 74.00 re f
+BT /F2 8.0 Tf 0.580 0.770 0.990 rg 59.00 774.00 Td (CREDIT RISK ANALYTICS | PROJECT CHARTER & KPI DEFINITIONS) Tj ET
+BT /F2 15.0 Tf 1.000 1.000 1.000 rg 59.00 754.00 Td (Loan Default Risk Analysis \(Python, Oracle SQL & Power BI\)) Tj ET
+BT /F1 9.2 Tf 0.890 0.930 0.980 rg 59.00 735.00 Td (Problem Statement, Analytical Objectives, Scope Governance, and Standardized Portfolio KPIs) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 698.00 Td (1. Business Background) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 694.00 m 550.00 694.00 l S
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 680.00 Td (Consumer lending institutions and online credit marketplaces originate unsecured personal loans across) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 667.00 Td (diverse borrower income tiers, credit grades, repayment terms, and borrowing purposes. While higher-risk) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 654.00 Td (grades carry higher contractual interest rates, elevated defaults erode net interest income and increase) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 641.00 Td (principal write-offs. Credit-risk teams require auditable historical analytics to evaluate default) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 628.00 Td (concentration across borrower and loan characteristics.) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 605.00 Td (2. Business Problem) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 601.00 m 550.00 601.00 l S
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 587.00 Td (Fragmented spreadsheets and inconsistent reporting definitions often create conflicting default metrics) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 574.00 Td (-- most notably when active/current loans are mixed into the default-rate denominator or when original) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 561.00 Td (defaulted principal is confused with actual net financial loss. The institution requires an end-to-end,) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 548.00 Td (reproducible analytics pipeline spanning Python data engineering, an Oracle Star Schema warehouse, and) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 535.00 Td (Power BI executive reporting with reconciled KPIs.) Tj ET
+1.000 0.980 0.920 rg
+0.850 0.880 0.920 RG 0.60 w
+45.00 466.50 505.00 51.50 re B
+0.850 0.470 0.020 rg
+45.00 466.50 4.00 51.50 re f
+BT /F2 9.2 Tf 0.120 0.160 0.230 rg 56.00 505.00 Td (Analytical Boundary Notice: This project performs historical descriptive and) Tj ET
+BT /F1 9.2 Tf 0.120 0.160 0.230 rg 56.00 492.80 Td (diagnostic risk analysis on past loan cohorts. It is NOT an approved credit-scoring or) Tj ET
+BT /F1 9.2 Tf 0.120 0.160 0.230 rg 56.00 480.60 Td (automated underwriting system. Observational correlations do not establish causality.) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 450.50 Td (3. Project Objectives) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 446.50 m 550.00 446.50 l S
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 432.50 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 432.50 Td (Build a reproducible Python cleaning, validation, and feature-engineering pipeline for LendingClub) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 419.70 Td (historical loans.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 405.40 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 405.40 Td (Design and deploy a Star Schema data warehouse in Oracle Database with PK/FK constraints, views, and) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 392.60 Td (PL/SQL procedures.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 378.30 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 378.30 Td (Standardize 13 portfolio KPIs -- strictly excluding ongoing/unresolved loans from matured default-rate) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 365.50 Td (denominators.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 351.20 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 351.20 Td (Specify and deliver an interactive 3-page Power BI dashboard with slicers, drill-downs, and DAX) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 338.40 Td (measures.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 324.10 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 324.10 Td (Produce data-driven risk insights and lending-policy recommendations grounded in observed sample) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 311.30 Td (sizes.) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 288.00 Td (4. Scope & Pre-Loan vs. Post-Origination Boundary) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 284.00 m 550.00 284.00 l S
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 270.00 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 270.00 Td (In Scope: Historical portfolio performance across LendingClub 2007-2018 Q4 loans using origination-) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 257.20 Td (time attributes \(loan_amnt, funded_amnt, int_rate, term, grade, sub_grade, annual_inc, dti,) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 244.40 Td (emp_length, home_ownership, purpose, issue_d\).) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 230.10 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 230.10 Td (Leakage Prevention: Post-origination servicing and recovery fields \(out_prncp, total_pymnt,) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 217.30 Td (total_rec_prncp, recoveries, last_pymnt_d, last_fico_range_*, hardship_*, debt_settlement_*\) are) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 204.50 Td (strictly excluded from pre-loan risk profiling.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 190.20 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 190.20 Td (Principal Semantics: Defaulted Loan Amount represents original principal at origination on defaulted) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 177.40 Td (loans \(gross exposure\), explicitly distinguished from outstanding balance and net charge-off loss.) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 154.10 Td (5. Dataset Description & Stakeholders) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 150.10 m 550.00 150.10 l S
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 136.10 Td (Source: LendingClub Loan Data \(Kaggle: wordsforthewise/lending-club\), file accepted_2007_to_2018Q4.csv.) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 123.10 Td (Granularity is one row per originated loan listing \(loan_id\). Because member_id is null in the public) Tj ET
+BT /F1 9.6 Tf 0.120 0.160 0.230 rg 45.00 110.10 Td (Kaggle export, no synthetic borrower identifier or customer relationship is fabricated.) Tj ET
+0.78 0.82 0.88 RG 0.6 w 45.00 32 m 550.00 32 l S
+BT /F1 8.0 Tf 0.45 0.50 0.58 rg 45.00 20 Td (Loan Default Risk Analysis - Problem Statement & KPI Specification) Tj ET
+BT /F1 8.0 Tf 0.45 0.50 0.58 rg 495.00 20 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 11524 >>
+stream
+BT /F2 8.5 Tf 0.390 0.450 0.550 rg 45.00 814.00 Td (Loan Default Risk Analysis - Problem Statement & KPI Specification) Tj ET
+0.820 0.850 0.900 RG 0.60 w 45.00 808.00 m 550.00 808.00 l S
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 770.00 190.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 50.00 776.00 Td (Stakeholder) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+235.00 770.00 315.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 240.00 776.00 Td (Decision Focus) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 741.00 190.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 758.50 Td (Chief Risk Officer / Credit Committee) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+235.00 741.00 315.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 758.50 Td (Portfolio default rate, defaulted principal exposure, and risk-tier) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 747.50 Td (mix.) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 712.00 190.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 729.50 Td (Underwriting & Credit Policy Team) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+235.00 712.00 315.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 729.50 Td (Segment-level default rates across grades, DTI bands, income tiers,) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 718.50 Td (and purposes.) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 683.00 190.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 700.50 Td (Pricing & Product Strategy Team) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+235.00 683.00 315.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 700.50 Td (Alignment of contractual interest rates and 36- vs 60-month terms) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 689.50 Td (with risk.) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 654.00 190.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 671.50 Td (Data Engineering & BI Governance) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+235.00 654.00 315.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 671.50 Td (Data quality validation, Star Schema integrity, and cross-platform) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 240.00 660.50 Td (reconciliation.) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 638.00 Td (6. Core Analytical Questions) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 634.00 m 550.00 634.00 l S
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 620.00 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 620.00 Td (1. Which loan grades and subgrades exhibit the highest observed default rates?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 605.70 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 605.70 Td (2. How does borrower annual income relate to observed loan defaults?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 591.40 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 591.40 Td (3. Which loan purposes show higher default rates \(with minimum sample-size filtering\)?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 577.10 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 577.10 Td (4. Does debt-to-income \(DTI\) ratio correlate with observed default patterns?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 562.80 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 562.80 Td (5. How do contractual interest rates differ across risk categories?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 548.50 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 548.50 Td (6. Which borrower characteristics \(employment length, home ownership, verification\) associate with) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 535.70 Td (defaults?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 521.40 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 521.40 Td (7. What percentage of the matured loan portfolio has defaulted vs. fully paid?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 507.10 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 507.10 Td (8. How much original principal is associated with defaulted loans?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 492.80 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 492.80 Td (9. Which loan categories represent higher overall portfolio risk \(volume x default rate\)?) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 478.50 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 478.50 Td (10. What evidence-based recommendations can support credit-risk management?) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 455.20 Td (7. Assumptions, Limitations & Expected Outcomes) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 451.20 m 550.00 451.20 l S
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 437.20 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 437.20 Td (Assumptions: Origination fields reflect data captured at application; self-reported income includes) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 424.40 Td (unverified records.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 410.10 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 410.10 Td (Limitation - Right Censoring: Newer cohorts \(2017-2018\) contain more Current loans and fewer matured) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 397.30 Td (60-month loans.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 383.00 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 383.00 Td (Limitation - Correlation vs Causation: Historical segment differences reflect selection, pricing, and) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 370.20 Td (macro conditions.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 355.90 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 355.90 Td (Limitation - Sample Size: Small segments are flagged and excluded from top-risk rankings when below) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 343.10 Td (minimum N thresholds.) Tj ET
+BT /F2 9.5 Tf 0.118 0.227 0.541 rg 51.00 328.80 Td (*) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 328.80 Td (Expected Outcomes: Reproducible cleaning pipeline, Oracle Star Schema, reconciled KPIs, and actionable) Tj ET
+BT /F1 9.5 Tf 0.120 0.160 0.230 rg 61.00 316.00 Td (risk report.) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 292.70 Td (8. Target Variable Mapping \(default_flag\)) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 288.70 m 550.00 288.70 l S
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 254.70 105.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 50.00 260.70 Td (Category) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+150.00 254.70 65.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 155.00 260.70 Td (default_flag) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+215.00 254.70 225.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 220.00 260.70 Td (Mapped loan_status Values) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+440.00 254.70 110.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 445.00 260.70 Td (In Denominator?) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 225.70 105.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 243.20 Td (Defaulted) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+150.00 225.70 65.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 155.00 243.20 Td (1) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+215.00 225.70 225.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 220.00 243.20 Td (Charged Off; Default; Does not meet the credit) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 220.00 232.20 Td (policy. Status:Charged Off) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+440.00 225.70 110.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 445.00 243.20 Td (Yes \(Numerator &) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 445.00 232.20 Td (Denominator\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 196.70 105.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 214.20 Td (Fully Paid) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+150.00 196.70 65.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 155.00 214.20 Td (0) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+215.00 196.70 225.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 220.00 214.20 Td (Fully Paid; Does not meet the credit policy.) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 220.00 203.20 Td (Status:Fully Paid) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+440.00 196.70 110.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 445.00 214.20 Td (Yes \(Denominator Only\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 167.70 105.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 185.20 Td (Ongoing / Unresolved) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+150.00 167.70 65.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 155.00 185.20 Td (NULL) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+215.00 167.70 225.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 220.00 185.20 Td (Current; In Grace Period; Late \(16-30 days\);) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 220.00 174.20 Td (Late \(31-120 days\); Issued) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+440.00 167.70 110.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 445.00 185.20 Td (No \(Excluded\)) Tj ET
+BT /F2 12.2 Tf 0.118 0.227 0.541 rg 45.00 151.70 Td (9. Standardized KPI Definitions) Tj ET
+0.780 0.830 0.900 RG 1.00 w 45.00 147.70 m 550.00 147.70 l S
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 113.70 22.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 50.00 119.70 Td (#) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 113.70 125.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 72.00 119.70 Td (KPI Name) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 113.70 205.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 197.00 119.70 Td (Formula / Definition) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 113.70 153.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 402.00 119.70 Td (Scope / Notes) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 84.70 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 102.20 Td (1) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 84.70 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 102.20 Td (Total Loans) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 84.70 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 102.20 Td (COUNT\(loan_id\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 84.70 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 102.20 Td (All valid loans in filter) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 91.20 Td (context) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 66.70 22.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 73.20 Td (2) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 66.70 125.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 73.20 Td (Total Loan Amount) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 66.70 205.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 73.20 Td (SUM\(loan_amnt\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 66.70 153.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 73.20 Td (Total original principal \($\)) Tj ET
+0.78 0.82 0.88 RG 0.6 w 45.00 32 m 550.00 32 l S
+BT /F1 8.0 Tf 0.45 0.50 0.58 rg 45.00 20 Td (Loan Default Risk Analysis - Problem Statement & KPI Specification) Tj ET
+BT /F1 8.0 Tf 0.45 0.50 0.58 rg 495.00 20 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 8685 >>
+stream
+BT /F2 8.5 Tf 0.390 0.450 0.550 rg 45.00 814.00 Td (Loan Default Risk Analysis - Problem Statement & KPI Specification) Tj ET
+0.820 0.850 0.900 RG 0.60 w 45.00 808.00 m 550.00 808.00 l S
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 770.00 22.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 50.00 776.00 Td (#) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 770.00 125.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 72.00 776.00 Td (KPI Name) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 770.00 205.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 197.00 776.00 Td (Formula / Definition) Tj ET
+0.118 0.227 0.541 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 770.00 153.00 20.00 re B
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 402.00 776.00 Td (Scope / Notes) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 741.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 758.50 Td (3) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 741.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 758.50 Td (Defaulted Loans) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 741.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 758.50 Td (COUNT\(WHERE default_flag = 1\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 741.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 758.50 Td (Terminal defaulted/charged-off) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 747.50 Td (loans) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 723.00 22.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 729.50 Td (4) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 723.00 125.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 729.50 Td (Fully Paid Loans) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 723.00 205.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 729.50 Td (COUNT\(WHERE default_flag = 0\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 723.00 153.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 729.50 Td (Terminal fully repaid loans) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 705.00 22.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 711.50 Td (5) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 705.00 125.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 711.50 Td (Matured Loans) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 705.00 205.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 711.50 Td (Defaulted Loans + Fully Paid Loans) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 705.00 153.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 711.50 Td (Completed lifecycle denominator) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 676.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 693.50 Td (6) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 676.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 693.50 Td (Default Rate \(%\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 676.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 693.50 Td (\(Defaulted Loans / Matured Loans\) * 100) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 676.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 693.50 Td (Excludes ongoing/unresolved) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 682.50 Td (loans) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 647.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 664.50 Td (7) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 647.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 664.50 Td (Fully Paid Rate \(%\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 647.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 664.50 Td (\(Fully Paid Loans / Matured Loans\) * 100) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 647.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 664.50 Td (Excludes ongoing/unresolved) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 653.50 Td (loans) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 629.00 22.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 635.50 Td (8) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 629.00 125.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 635.50 Td (Average Loan Amount) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 629.00 205.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 635.50 Td (SUM\(loan_amnt\) / COUNT\(loan_id\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 629.00 153.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 635.50 Td (Mean original principal \($\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 600.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 617.50 Td (9) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 600.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 617.50 Td (Average Interest Rate \(%\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 600.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 617.50 Td (AVG\(interest_rate\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 600.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 617.50 Td (Unweighted mean contractual) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 606.50 Td (rate) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 571.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 588.50 Td (10) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 571.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 588.50 Td (Defaulted Loan Amount) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 571.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 588.50 Td (SUM\(loan_amnt WHERE default_flag = 1\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 571.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 588.50 Td (Original principal exposure) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 577.50 Td (\(not net loss\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 542.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 559.50 Td (11) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 542.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 559.50 Td (Average Annual Income) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 542.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 559.50 Td (AVG\(annual_income WHERE annual_income > 0\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 542.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 559.50 Td (Mean borrower gross annual) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 548.50 Td (income \($\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 524.00 22.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 530.50 Td (12) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 524.00 125.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 530.50 Td (Average DTI Ratio) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 524.00 205.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 530.50 Td (AVG\(dti WHERE dti >= 0\)) Tj ET
+0.975 0.982 0.992 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 524.00 153.00 18.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 530.50 Td (Mean debt-to-income ratio \(%\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+45.00 495.00 22.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 50.00 512.50 Td (13) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+67.00 495.00 125.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 512.50 Td (Weighted Avg Interest) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 72.00 501.50 Td (Rate) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+192.00 495.00 205.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 512.50 Td (SUM\(interest_rate * loan_amnt\) /) Tj ET
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 197.00 501.50 Td (SUM\(loan_amnt\)) Tj ET
+1.000 1.000 1.000 rg
+0.800 0.840 0.900 RG 0.50 w
+397.00 495.00 153.00 29.00 re B
+BT /F1 8.2 Tf 0.120 0.160 0.230 rg 402.00 512.50 Td (Principal-weighted coupon \(%\)) Tj ET
+0.78 0.82 0.88 RG 0.6 w 45.00 32 m 550.00 32 l S
+BT /F1 8.0 Tf 0.45 0.50 0.58 rg 45.00 20 Td (Loan Default Risk Analysis - Problem Statement & KPI Specification) Tj ET
+BT /F1 8.0 Tf 0.45 0.50 0.58 rg 495.00 20 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000000279 00000 n 
+0000000347 00000 n 
+0000000493 00000 n 
+0000007327 00000 n 
+0000007473 00000 n 
+0000019049 00000 n 
+0000019197 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+27934
+%%EOF

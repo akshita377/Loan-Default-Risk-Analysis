@@ -1,0 +1,65 @@
+column_name,description,data_type,business_meaning,missing_value_pct,required_for_analysis,appropriate_for_pre_loan_risk_analysis
+id,A unique LC assigned ID for the loan listing,string/integer,Primary loan identifier used for deduplication and FACT_LOANS grain,0.00%,Yes - Core,No (Identifier)
+member_id,A unique LC assigned Id for the borrower member,string/float,Borrower identifier (documented as null in public 2007-2018Q4 Kaggle export; verify before use),100.00%,No - Verify Nullity,No (Identifier / Typically Null)
+loan_amnt,The listed amount of the loan applied for by the borrower,float,Original requested principal exposure at origination,0.00%,Yes - Core,Yes
+funded_amnt,The total amount committed to that loan at that point in time,float,Principal funded on the platform; used to check origination consistency,0.00%,Yes - Core,Yes
+funded_amnt_inv,The total amount committed by investors for that loan at that point in time,float,Investor-funded portion of principal,0.00%,No - Secondary,Yes
+term,The number of payments on the loan (values in months: 36 or 60),string,Loan duration/maturity term affecting monthly burden and default horizon,0.00%,Yes - Core,Yes
+int_rate,Interest Rate on the loan,float/string,Annual contractual interest rate assigned at origination (pricing of credit risk),0.00%,Yes - Core,Yes
+installment,The monthly payment owed by the borrower if the loan originates,float,Fixed scheduled monthly payment obligation,0.00%,Yes - Secondary,Yes
+grade,LC assigned loan grade (A through G),string,Broad credit-risk tier assigned at loan origination,0.00%,Yes - Core,Yes
+sub_grade,LC assigned loan subgrade (A1 through G5),string,Granular credit-risk sub-tier assigned at loan origination,0.00%,Yes - Core,Yes
+emp_title,The job title supplied by the borrower when applying for the loan,string,Free-text occupation title (high cardinality; excluded from structured grouping),7.39%,No - Free Text,Conditional (High Cardinality Text)
+emp_length,Employment length in years (0 to 10+ years),string,Self-reported job tenure stability indicator at application,6.50%,Yes - Core,Yes
+home_ownership,The home ownership status provided by the borrower (RENT/OWN/MORTGAGE/OTHER),string,Housing tenure status reflecting asset stability and fixed housing cost profile,0.00%,Yes - Core,Yes
+annual_inc,The self-reported annual income provided by the borrower during registration,float,Gross annual borrower income used for repayment capacity analysis,0.00%,Yes - Core,Yes
+verification_status,Indicates if income was verified by LC or not verified,string,Audit confidence indicator on stated annual income,0.00%,Yes - Secondary,Yes
+issue_d,The month which the loan was funded,date/string,Origination month-year used for cohort/time-series trends and chronological splits,0.00%,Yes - Core,Yes
+loan_status,Current status of the loan,string,Historical loan lifecycle outcome; mapped to analytical default_flag target,0.00%,Yes - Core (Target),No (Target Outcome)
+pymnt_plan,Indicates if a payment plan has been put in place for the loan,string,Post-origination servicing/hardship indicator,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+url,URL for the LC page with listing data,string,External listing URL metadata,0.00%,No - Metadata,No (Identifier / Metadata)
+desc,Loan description provided by the borrower,string,Unstructured applicant narrative text,94.42%,No - Free Text,Conditional (Unstructured Text)
+purpose,A category provided by the borrower for the loan request,string,Stated borrowing purpose (debt consolidation/credit card/small business/etc.),0.00%,Yes - Core,Yes
+title,The loan title provided by the borrower,string,Free-text loan title (redundant with structured purpose),1.03%,No - Free Text,No (Redundant Free Text)
+zip_code,The first 3 numbers of the zip code provided by the borrower,string,3-digit geographic prefix at origination,0.00%,No - Secondary,Yes
+addr_state,The state provided by the borrower in the loan application,string,US state of borrower residence at origination,0.00%,Yes - Secondary,Yes
+dti,Ratio of borrower total monthly debt payments (excl. mortgage & requested LC loan) to monthly income,float,Debt-to-income leverage ratio at application,0.08%,Yes - Core,Yes
+delinq_2yrs,Number of 30+ days past-due incidences of delinquency in the borrower credit file for the past 2 years,float,Recent delinquency count at origination,0.00%,Yes - Secondary,Yes
+earliest_cr_line,The month the borrower earliest reported credit line was opened,date/string,Credit history start date used to derive credit history age at origination,0.00%,Yes - Secondary,Yes
+fico_range_low,The lower boundary range the borrower FICO at loan origination belongs to,float,Origination credit score lower bound,0.00%,Yes - Secondary,Yes
+fico_range_high,The upper boundary range the borrower FICO at loan origination belongs to,float,Origination credit score upper bound,0.00%,Yes - Secondary,Yes
+inq_last_6mths,The number of inquiries in past 6 months (excluding auto and mortgage inquiries),float,Recent credit-seeking intensity at origination,0.00%,Yes - Secondary,Yes
+mths_since_last_delinq,The number of months since the borrower last delinquency,float,Recency of past delinquency (missing when borrower has no recorded delinquency),51.25%,No - Conditional,Conditional (Structural Missingness)
+mths_since_last_record,The number of months since the last public record,float,Recency of derogatory public record (missing when none exists),84.11%,No - Conditional,Conditional (Structural Missingness)
+open_acc,The number of open credit lines in the borrower credit file,float,Active credit line count at origination,0.00%,Yes - Secondary,Yes
+pub_rec,Number of derogatory public records,float,Count of public derogatory credit events at origination,0.00%,Yes - Secondary,Yes
+revol_bal,Total credit revolving balance,float,Revolving credit balance at origination,0.00%,Yes - Secondary,Yes
+revol_util,Revolving line utilization rate,float/string,Percentage of available revolving credit currently used at origination,0.08%,Yes - Secondary,Yes
+total_acc,The total number of credit lines currently in the borrower credit file,float,Cumulative lifetime credit accounts at origination,0.00%,Yes - Secondary,Yes
+initial_list_status,The initial listing status of the loan (W/F),string,Whole vs fractional marketplace listing flag at origination,0.00%,No - Secondary,Yes
+out_prncp,Remaining outstanding principal for total amount funded,float,Post-origination unpaid principal balance (zero for matured loans),0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+out_prncp_inv,Remaining outstanding principal for portion of total amount funded by investors,float,Post-origination investor unpaid principal,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+total_pymnt,Payments received to date for total amount funded,float,Cumulative post-origination cashflows received,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+total_pymnt_inv,Payments received to date for portion of total amount funded by investors,float,Cumulative post-origination investor cashflows received,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+total_rec_prncp,Principal received to date,float,"Post-origination principal repaid (used only for loss/recovery reconciliation, never pre-loan scoring)",0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+total_rec_int,Interest received to date,float,Post-origination interest collected,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+total_rec_late_fee,Late fees received to date,float,Post-origination late fee revenue,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+recoveries,Post charge off gross recovery,float,Post-default collection recovery proceeds,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+collection_recovery_fee,Post charge off collection fee,float,Collection agency fees incurred post-default,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+last_pymnt_d,Last month payment was received,date/string,Post-origination most recent payment date,0.11%,No - Leakage,No (Post-Origination / Data Leakage)
+last_pymnt_amnt,Last total payment amount received,float,Post-origination most recent payment amount,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+next_pymnt_d,Next scheduled payment date,date/string,Post-origination servicing schedule date,59.51%,No - Leakage,No (Post-Origination / Data Leakage)
+last_credit_pull_d,The most recent month LC pulled credit for this loan,date/string,Post-origination credit bureau refresh date,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+last_fico_range_high,The upper boundary range the borrower last FICO pulled belongs to,float,Post-origination FICO score (leaks repayment delinquency),0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+last_fico_range_low,The lower boundary range the borrower last FICO pulled belongs to,float,Post-origination FICO lower bound (leaks repayment delinquency),0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+collections_12_mths_ex_med,Number of collections in 12 months excluding medical collections,float,Recent non-medical collections at origination,0.01%,No - Secondary,Yes
+application_type,Indicates whether the loan is an individual application or a joint application,string,Individual vs Joint application indicator,0.00%,Yes - Secondary,Yes
+annual_inc_joint,The combined self-reported annual income provided by the co-borrowers,float,Joint household income (populated only for Joint App),94.66%,No - Conditional,Conditional (Joint Applications Only)
+dti_joint,A ratio calculated using the co-borrowers total monthly payments divided by combined monthly income,float,Joint DTI ratio (populated only for Joint App),94.66%,No - Conditional,Conditional (Joint Applications Only)
+verification_status_joint,Indicates if the co-borrowers joint income was verified by LC,string,Joint income verification flag,94.88%,No - Conditional,Conditional (Joint Applications Only)
+mort_acc,Number of mortgage accounts,float,Count of mortgage trade lines at origination,2.21%,No - Secondary,Yes
+pub_rec_bankruptcies,Number of public record bankruptcies,float,Historical bankruptcy count at origination,0.06%,Yes - Secondary,Yes
+tax_liens,Number of tax liens,float,Historical tax lien count at origination,0.01%,No - Secondary,Yes
+hardship_flag,Flags whether or not the borrower is on a hardship plan,string,Post-origination hardship servicing flag,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+debt_settlement_flag,Flags whether or not the borrower is working with a debt-settlement company,string,Post-origination debt settlement flag,0.00%,No - Leakage,No (Post-Origination / Data Leakage)
+disbursement_method,The method by which the borrower receives their loan (Cash/DirectPay),string,Origination disbursement channel,0.00%,No - Secondary,Yes

@@ -1,0 +1,13 @@
+OPTIONS (SKIP=1, ERRORS=50, ROWS=1000)
+LOAD DATA
+CHARACTERSET UTF8
+INTO TABLE DIM_EMPLOYMENT
+APPEND
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(
+    employment_key,
+    employment_length,
+    emp_length_years,
+    emp_length_category
+)

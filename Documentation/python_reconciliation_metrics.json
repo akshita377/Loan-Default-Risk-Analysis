@@ -1,0 +1,27 @@
+{
+  "kpis": {
+    "total_loans": 2260668,
+    "total_loan_amount": 34016115925.0,
+    "defaulted_loans": 269360,
+    "fully_paid_loans": 1078739,
+    "matured_loans": 1348099,
+    "unresolved_loans": 912569,
+    "default_rate_pct": 19.9807,
+    "fully_paid_rate_pct": 80.0193,
+    "avg_loan_amount": 15046.93,
+    "avg_int_rate_pct": 13.0928,
+    "defaulted_loan_amount": 4187959975.0,
+    "avg_annual_income": 78049.98,
+    "avg_dti_pct": 18.8242,
+    "weighted_avg_int_rate_pct": 13.3823
+  },
+  "star_schema_counts": {
+    "DIM_DATE": 139,
+    "DIM_GRADE": 35,
+    "DIM_PURPOSE": 14,
+    "DIM_EMPLOYMENT": 12,
+    "DIM_LOAN_STATUS": 9,
+    "DIM_HOME_OWNERSHIP": 4,
+    "FACT_LOANS": 2260668
+  }
+}

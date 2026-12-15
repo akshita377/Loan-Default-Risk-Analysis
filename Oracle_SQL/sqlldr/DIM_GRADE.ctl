@@ -1,0 +1,14 @@
+OPTIONS (SKIP=1, ERRORS=50, ROWS=1000)
+LOAD DATA
+CHARACTERSET UTF8
+INTO TABLE DIM_GRADE
+APPEND
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(
+    grade_key,
+    grade,
+    sub_grade,
+    grade_order,
+    sub_grade_order
+)

@@ -1,0 +1,38 @@
+# Large dataset files (download via Dataset/DOWNLOAD_INSTRUCTIONS.md)
+Dataset/raw_data.csv
+Dataset/cleaned_data.csv
+Dataset/accepted_2007_to_2018Q4.csv
+Dataset/*.csv.gz
+Dataset/*.zip
+Dataset/star_schema/*.csv
+
+# Secrets & local configuration
+.env
+.env.local
+*.pem
+*.key
+tnsnames.ora
+sqlnet.ora
+wallet/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Temporary build & SQL*Loader log files
+*.log
+*.tmp
+Oracle_SQL/sqlldr/logs/
+

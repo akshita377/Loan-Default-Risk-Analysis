@@ -1,0 +1,8 @@
+Demo Video Status: PENDING RECORDING
+
+No video file has been recorded yet because:
+1. The raw LendingClub dataset (accepted_2007_to_2018Q4.csv) must first be downloaded and processed via Python/run_pipeline.py.
+2. The Oracle Database tables and Power BI dashboard (.pbix) must be populated/built on the user's workstation.
+
+Once recorded (following Demo/Demo_Script.md), replace this notice with the published video URL (YouTube unlisted / Google Drive / Loom).
+
